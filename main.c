@@ -3,7 +3,7 @@
 #include "malloc.h"
 #include "serial.h"
 #include "diag.h"
-#include "vfs.h"
+#include "uvfs.h"
 
 struct serial *serial[4];
 int num_serial_ports=0;
