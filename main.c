@@ -135,10 +135,13 @@ void entry(void) {
 
 		receive_ipc(&sender, &code, buffer, BUFFER_SIZE, NULL, 0);
 		
-		if(code < (u32)num_serial_ports)
+		if(code < (u32)num_serial_ports){
 			UART_send_string(code,buffer);
-		else
+		}else{
+			grab_console();
 			print("Serial: no port %i, asked for by pid %i\n",(int)code,sender.pid);
+			release_console();
+		}
 		i_give_up();
 	}
 }
