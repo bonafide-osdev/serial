@@ -2,6 +2,7 @@
 #include "os.h"
 #include "malloc.h"
 #include "serial.h"
+#include "diag.h"
 
 struct serial *serial[4];
 int num_serial_ports=0;
@@ -106,10 +107,13 @@ void UART_send_string(short id,char *string){
 	}
 }
 
+#define BUFFER_SIZE 1024
+
 void entry(void) {
 	int i;
+	u32 code;
 	int ports[5] = {0x3f8,0x2f8,0x3E8,0x2E8,0};
-
+	char * buffer = (char *) malloc(BUFFER_SIZE);
 	set_ipc_name("SERIAL");
 
 	for(i=0;ports[i] != 0;i++){
@@ -118,5 +122,16 @@ void entry(void) {
 		}
 	}
 	
-	while(1) i_give_up();
+	
+	while(1){
+		thread_num sender;
+
+		receive_ipc(&sender, &code, buffer, BUFFER_SIZE, NULL, 0);
+		
+		if(code < (u32)num_serial_ports)
+			UART_send_string(code,buffer);
+		else
+			print("Serial: no port %i, asked for by pid %i\n",(int)code,sender.pid);
+		i_give_up();
+	}
 }
