@@ -127,7 +127,7 @@ void entry(void) {
 	}
 
 	for(i=0;i<5;i++){
-		send_ipc(get_vfs(),i,NULL,0,NULL,0);
+//		send_ipc(get_vfs(),i,NULL,0,NULL,0);
 	}
 
 	while(1){
