@@ -117,8 +117,11 @@ void entry(void) {
 	set_ipc_name("SERIAL");
 
 	for(i=0;ports[i] != 0;i++){
+		grab_ioports(ports[i], 8);
 		if(detect_UART(ports[i])){
 			register_serial(ports[i]);
+		}else{
+			release_ioports(ports[i], 8);
 		}
 	}
 	
