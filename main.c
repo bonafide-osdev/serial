@@ -136,6 +136,6 @@ void entry(void) {
 		}else{
 			dprintf("Serial: no port %i, asked for by pid %i\n",(int)code,sender.pid);
 		}
-		i_give_up();
+		yield();
 	}
 }
