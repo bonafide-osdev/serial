@@ -138,9 +138,7 @@ void entry(void) {
 		if(code < (u32)num_serial_ports){
 			UART_send_string(code,buffer);
 		}else{
-			grab_console();
-			print("Serial: no port %i, asked for by pid %i\n",(int)code,sender.pid);
-			release_console();
+			printf("Serial: no port %i, asked for by pid %i\n",(int)code,sender.pid);
 		}
 		i_give_up();
 	}
