@@ -3,6 +3,7 @@
 #include "malloc.h"
 #include "serial.h"
 #include "diag.h"
+#include "vfs.h"
 
 struct serial *serial[4];
 int num_serial_ports=0;
@@ -124,8 +125,11 @@ void entry(void) {
 			release_ioports(ports[i], 8);
 		}
 	}
-	
-	
+
+	for(i=0;i<5;i++){
+		send_ipc(get_vfs(),i,NULL,0,NULL,0);
+	}
+
 	while(1){
 		thread_num sender;
 
