@@ -112,7 +112,6 @@ void UART_send_string(short id,char *string){
 
 void entry(void) {
 	int i;
-	u32 code;
 	int ports[5] = {0x3f8,0x2f8,0x3E8,0x2E8,0};
 	char * buffer = (char *) malloc(BUFFER_SIZE);
 	set_ipc_name("SERIAL");
@@ -127,14 +126,14 @@ void entry(void) {
 	}
 
 	while(1){
-		thread_num sender;
-
-		receive_ipc(&sender, &code, buffer, BUFFER_SIZE, NULL, 0);
+		struct ipc_mesg ipc_in = { .to = INVALID_PID, .copy_data = buffer, .copy_length = BUFFER_SIZE };
+		receive_ipc(&ipc_in);
+		u32 code = ipc_in.message;
 		
 		if(code < (u32)num_serial_ports){
 			UART_send_string(code,buffer);
 		}else{
-			dprintf("Serial: no port %i, asked for by pid %i\n",(int)code,sender.pid);
+			dprintf("Serial: no port %i, asked for by pid %i\n",(int)code,ipc_in.to);
 		}
 		yield();
 	}
