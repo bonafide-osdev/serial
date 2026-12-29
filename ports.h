@@ -1,7 +1,7 @@
 //              ---- ports.h ----
 // this source code (making up part of the serial driver)
-// is copyright 2008 Scott Parlane, ALL RIGHTS RESERVED
-// this code is covered by the BGL (BFOS Global License)
+// is copyright 2008 Scott Parlane
+// SPDX-License-Identifier: GPL-3.0-only
 
 #ifndef ports_h
 #define ports_h
